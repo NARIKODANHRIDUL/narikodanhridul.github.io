@@ -359,6 +359,108 @@
             border-radius: 16px;
             margin-top: 20px;
         }
+
+        /* Card Visual Thumbnail Banner */
+        .game-card {
+            padding: 0 !important;
+            overflow: hidden;
+        }
+
+        .game-thumb {
+            width: 100%;
+            height: 158px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .game-thumb-inner {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 12px 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover .game-thumb-inner {
+            transform: scale(1.05);
+        }
+
+        .game-thumb-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 22px 22px;
+            z-index: 1;
+        }
+
+        .game-thumb-glow {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            filter: blur(42px);
+            opacity: 0.32;
+            z-index: 1;
+        }
+
+        .game-thumb-tag {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            z-index: 3;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #e5e7eb;
+            backdrop-filter: blur(6px);
+        }
+
+        .game-thumb-emoji {
+            font-size: 2.3rem;
+            line-height: 1;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+        }
+
+        .game-thumb-title {
+            font-family: 'Staatliches', cursive;
+            font-size: 1.85rem;
+            letter-spacing: 2px;
+            line-height: 1;
+            color: #ffffff;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+        }
+
+        .game-thumb-sub {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.78);
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .game-card-body {
+            padding: 18px 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
     </style>
 </head>
 
@@ -405,6 +507,17 @@
 
             <!-- 1. Mafia II Browser Port (User Finding) -->
             <a href="https://mafia2.cc/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="mafia 2 mafia ii cc pc port webassembly webgpu 60fps action adventure story">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #1f1612 0%, #3b1d14 50%, #120d0c 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #f59e0b;"></div>
+                    <span class="game-thumb-tag" style="color: #f59e0b; border-color: #f59e0b44;">WEBGPU PORT</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🎩</div>
+                        <div class="game-thumb-title">MAFIA II</div>
+                        <div class="game-thumb-sub">EMPIRE BAY • 60 FPS</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -426,10 +539,23 @@
                     <span>Desktop Browser</span>
                     <span class="card-play-btn">Launch Site ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 2. FIFA 19 GamingRetro (User Finding) -->
             <a href="https://fifa19.gamingretro.online/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="retro" data-keywords="fifa 19 football soccer gamingretro online sports retro emulator ads brave browser">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #0d2616 0%, #14532d 50%, #09150e 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #4ade80;"></div>
+                    <span class="game-thumb-tag" style="color: #4ade80; border-color: #4ade8044;">RETRO SPORTS</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">⚽</div>
+                        <div class="game-thumb-title">FIFA 19</div>
+                        <div class="game-thumb-sub">USE BRAVE BROWSER</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -451,10 +577,23 @@
                     <span>Brave Recommended</span>
                     <span class="card-play-btn">Launch Site ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 3. JoyArk Cloud Gaming (User Finding) -->
             <a href="http://joyark.com/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="cloud" data-keywords="joyark cloud gaming fifa 23 wwe rdr2 red dead redemption 2 gta v aaa signin login">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0b0f19 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #38bdf8;"></div>
+                    <span class="game-thumb-tag" style="color: #38bdf8; border-color: #38bdf844;">CLOUD STREAM</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">☁️</div>
+                        <div class="game-thumb-title">JOYARK</div>
+                        <div class="game-thumb-sub">FIFA 23 • WWE • RDR2</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -476,10 +615,23 @@
                     <span>Cloud Streaming</span>
                     <span class="card-play-btn">Launch Site ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 4. GeForce NOW -->
             <a href="https://play.geforcenow.com/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="cloud" data-keywords="nvidia geforce now cloud gaming free tier fortnite steam epic aaa browser">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #0b190e 0%, #1a4721 50%, #080d09 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #76b900;"></div>
+                    <span class="game-thumb-tag" style="color: #76b900; border-color: #76b90044;">NVIDIA CLOUD</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🟢</div>
+                        <div class="game-thumb-title">GEFORCE NOW</div>
+                        <div class="game-thumb-sub">RTX CLOUD GAMING</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -501,10 +653,23 @@
                     <span>Cloud Streaming</span>
                     <span class="card-play-btn">Launch Site ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 5. Xbox Cloud Gaming -->
             <a href="https://www.xbox.com/play" target="_blank" rel="noopener noreferrer" class="game-card" data-category="cloud" data-keywords="xbox cloud gaming microsoft fortnite free to play no subscription browser">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #0c1f10 0%, #107c10 55%, #09100a 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #52c41a;"></div>
+                    <span class="game-thumb-tag" style="color: #52c41a; border-color: #52c41a44;">XBOX CLOUD</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🎮</div>
+                        <div class="game-thumb-title">XBOX PLAY</div>
+                        <div class="game-thumb-sub">FORTNITE FREE TIER</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -526,10 +691,23 @@
                     <span>Cloud Streaming</span>
                     <span class="card-play-btn">Launch Site ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 6. Play-CS (Counter-Strike 1.6) -->
             <a href="https://play-cs.com/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="counter strike 1.6 cs 1.6 half life fps multiplayer shooter browser port">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #1f1b12 0%, #4b3818 50%, #11100c 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #fbbf24;"></div>
+                    <span class="game-thumb-tag" style="color: #fbbf24; border-color: #fbbf2444;">MULTIPLAYER FPS</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🔫</div>
+                        <div class="game-thumb-title">CS 1.6</div>
+                        <div class="game-thumb-sub">DE_DUST2 • GLOBAL LOBBIES</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -551,10 +729,23 @@
                     <span>No Download</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 7. DOS.Zone -->
             <a href="https://dos.zone/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="dos zone doom quake duke nukem prince of persia classic pc games emulator">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #141224 0%, #2e2459 50%, #0c0b14 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #c084fc;"></div>
+                    <span class="game-thumb-tag" style="color: #c084fc; border-color: #c084fc44;">JS-DOS WASM</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">💾</div>
+                        <div class="game-thumb-title">DOS.ZONE</div>
+                        <div class="game-thumb-sub">DOOM • QUAKE • NFS</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -575,10 +766,23 @@
                     <span>Instant Emulation</span>
                     <span class="card-play-btn">Launch Site ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 8. Ported2Browser -->
             <a href="https://ported2browser.org/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="ported2browser catalog pc console ports webassembly webgpu open source">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #0f1c24 0%, #164e63 50%, #091116 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #22d3ee;"></div>
+                    <span class="game-thumb-tag" style="color: #22d3ee; border-color: #22d3ee44;">PORT INDEX</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🧭</div>
+                        <div class="game-thumb-title">PORTED2BROWSER</div>
+                        <div class="game-thumb-sub">WASM & WEBGPU ARCHIVE</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -599,10 +803,23 @@
                     <span>Port Archive</span>
                     <span class="card-play-btn">Explore ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 9. Classic Minecraft -->
             <a href="https://classic.minecraft.net/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="minecraft classic mojang sandbox blocks multiplayer browser">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #142613 0%, #3f6212 50%, #1a140d 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #a3e635;"></div>
+                    <span class="game-thumb-tag" style="color: #a3e635; border-color: #a3e63544;">OFFICIAL SANDBOX</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">⛏️</div>
+                        <div class="game-thumb-title">MINECRAFT</div>
+                        <div class="game-thumb-sub">CLASSIC 0.0.23A_01</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -624,10 +841,23 @@
                     <span>No Account Needed</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 10. RetroGames.cc -->
             <a href="https://www.retrogames.cc/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="retro" data-keywords="retrogames cc nes snes gba sega ps1 arcade emulator mario contra tekken brave">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #241023 0%, #581c87 50%, #120914 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #e879f9;"></div>
+                    <span class="game-thumb-tag" style="color: #e879f9; border-color: #e879f944;">CONSOLE EMULATOR</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🕹️</div>
+                        <div class="game-thumb-title">RETROGAMES.CC</div>
+                        <div class="game-thumb-sub">NES • SNES • GBA • PS1</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -649,10 +879,23 @@
                     <span>Console Archive</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 11. Rebit.cc -->
             <a href="https://rebit.cc/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="retro" data-keywords="rebit cc retro emulator gba nds ps1 n64 snes cloud saves multiplayer">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #10192b 0%, #1d4ed8 50%, #090e17 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #60a5fa;"></div>
+                    <span class="game-thumb-tag" style="color: #60a5fa; border-color: #60a5fa44;">CLOUD SAVE EMU</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">👾</div>
+                        <div class="game-thumb-title">REBIT.CC</div>
+                        <div class="game-thumb-sub">GBA • NDS • N64 • PS1</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -673,10 +916,23 @@
                     <span>Browser Emulator</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 12. PlayClassic.games -->
             <a href="https://playclassic.games/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="retro" data-keywords="playclassic games retro dos arcade snes sega classic browser">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #1c1917 0%, #44403c 50%, #0c0a09 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #fb923c;"></div>
+                    <span class="game-thumb-tag" style="color: #fb923c; border-color: #fb923c44;">VINTAGE ARCADE</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">📼</div>
+                        <div class="game-thumb-title">PLAYCLASSIC</div>
+                        <div class="game-thumb-sub">DOS & 16-BIT ARCHIVE</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -697,10 +953,23 @@
                     <span>Zero Setup</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 13. Krunker.io -->
             <a href="https://krunker.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="krunker io fps shooter multiplayer parkour competitive browser">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #1f1215 0%, #7f1d1d 50%, #120a0b 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #f87171;"></div>
+                    <span class="game-thumb-tag" style="color: #f87171; border-color: #f8717144;">3D .IO FPS</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🎯</div>
+                        <div class="game-thumb-title">KRUNKER.IO</div>
+                        <div class="game-thumb-sub">FAST PIXEL SHOOTER</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -722,10 +991,23 @@
                     <span>No Sign-In Needed</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 14. Smash Karts -->
             <a href="https://smashkarts.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="smash karts io kart racing battle arena multiplayer 3d">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #0f1024 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #818cf8;"></div>
+                    <span class="game-thumb-tag" style="color: #818cf8; border-color: #818cf844;">3D KART BATTLE</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🏎️</div>
+                        <div class="game-thumb-title">SMASH KARTS</div>
+                        <div class="game-thumb-sub">MULTIPLAYER ARENA</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -746,10 +1028,23 @@
                     <span>Browser 3D</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 15. Shell Shockers -->
             <a href="https://shellshock.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="shell shockers shellshock io egg fps shooter multiplayer">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #241c0e 0%, #854d0e 50%, #141008 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #fde047;"></div>
+                    <span class="game-thumb-tag" style="color: #fde047; border-color: #fde04744;">3D .IO FPS</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🥚</div>
+                        <div class="game-thumb-title">SHELL SHOCKERS</div>
+                        <div class="game-thumb-sub">EGG ARENA SHOOTER</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -770,10 +1065,23 @@
                     <span>Instant Play</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 16. Skribbl.io -->
             <a href="https://skribbl.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="skribbl io drawing guessing party friends multiplayer">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #142229 0%, #0369a1 50%, #0b141a 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #38bdf8;"></div>
+                    <span class="game-thumb-tag" style="color: #38bdf8; border-color: #38bdf844;">PARTY DRAWING</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🎨</div>
+                        <div class="game-thumb-title">SKRIBBL.IO</div>
+                        <div class="game-thumb-sub">DRAW & GUESS WITH FRIENDS</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -794,10 +1102,23 @@
                     <span>Best with Friends</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 17. Gartic Phone -->
             <a href="https://garticphone.com/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="gartic phone telephone drawing party friends multiplayer">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #24122b 0%, #7e22ce 50%, #130917 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #d8b4fe;"></div>
+                    <span class="game-thumb-tag" style="color: #d8b4fe; border-color: #d8b4fe44;">PARTY TELEPHONE</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">📞</div>
+                        <div class="game-thumb-title">GARTIC PHONE</div>
+                        <div class="game-thumb-sub">THE TELEPHONE GAME</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -818,10 +1139,23 @@
                     <span>4–30 Players</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 18. Slow Roads -->
             <a href="https://slowroads.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="arcade" data-keywords="slow roads io endless driving chill relaxing procedural car">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #132226 0%, #115e59 50%, #0a1416 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #2dd4bf;"></div>
+                    <span class="game-thumb-tag" style="color: #2dd4bf; border-color: #2dd4bf44;">CHILL DRIVING</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🛣️</div>
+                        <div class="game-thumb-title">SLOW ROADS</div>
+                        <div class="game-thumb-sub">ENDLESS SCENIC CRUISE</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -843,10 +1177,23 @@
                     <span>No Ads / No Limits</span>
                     <span class="card-play-btn">Drive Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 19. Townscaper -->
             <a href="https://oskarstalberg.com/Townscaper/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="arcade" data-keywords="townscaper building chill city creative sandbox oskar stalberg">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #17252a 0%, #0e7490 50%, #0c161a 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #67e8f9;"></div>
+                    <span class="game-thumb-tag" style="color: #67e8f9; border-color: #67e8f944;">CHILL SANDBOX</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🏘️</div>
+                        <div class="game-thumb-title">TOWNSCAPER</div>
+                        <div class="game-thumb-sub">COZY ISLAND BUILDER</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -867,10 +1214,23 @@
                     <span>Creative Sandbox</span>
                     <span class="card-play-btn">Build Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 20. Lichess -->
             <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="arcade" data-keywords="lichess chess strategy board game open source free no ads">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #18181b 0%, #3f3f46 50%, #09090b 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #e4e4e7;"></div>
+                    <span class="game-thumb-tag" style="color: #e4e4e7; border-color: #e4e4e744;">OPEN SOURCE</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">♟️</div>
+                        <div class="game-thumb-title">LICHESS</div>
+                        <div class="game-thumb-sub">AD-FREE ONLINE CHESS</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -891,10 +1251,23 @@
                     <span>Open Source</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 21. Rocket League (RocketWASM) -->
             <a href="https://wasm.rip/files/rocketleague/index.html" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="rocket league wasm rip rocketwasm webassembly webgpu unreal engine 3 car soccer sports pc port">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #0f172a 0%, #1e40af 50%, #3b0764 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #38bdf8;"></div>
+                    <span class="game-thumb-tag" style="color: #38bdf8; border-color: #38bdf844;">WASM / WEBGPU</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🚀</div>
+                        <div class="game-thumb-title">ROCKET LEAGUE</div>
+                        <div class="game-thumb-sub">ROCKETWASM • UE3 IN BROWSER</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -916,10 +1289,23 @@
                     <span>Desktop WebGPU</span>
                     <span class="card-play-btn">Play Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 22. World Night Ride -->
             <a href="https://world-night-ride.pages.dev/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="arcade" data-keywords="world night ride motorcycle bike driving chill openstreetmap tokyo taipei hong kong bangkok seoul london">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #090d16 0%, #311042 50%, #06090f 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #f472b6;"></div>
+                    <span class="game-thumb-tag" style="color: #f472b6; border-color: #f472b644;">NIGHT MOTO SIM</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🏍️</div>
+                        <div class="game-thumb-title">WORLD NIGHT RIDE</div>
+                        <div class="game-thumb-sub">REAL OSM CITY STREETS</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -941,10 +1327,23 @@
                     <span>Browser 3D</span>
                     <span class="card-play-btn">Ride Now ↗</span>
                 </div>
+            
+                </div>
             </a>
 
             <!-- 23. RallyBench -->
             <a href="https://rallybenchbymatthewabides.xyz" target="_blank" rel="noopener noreferrer" class="game-card" data-category="arcade" data-keywords="rallybench matthew abides trollvei 84 rally racing webgpu cockpit steering wheel physics">
+                <div class="game-thumb" style="background: linear-gradient(135deg, #142117 0%, #3f2e18 50%, #0c120d 100%);">
+                    <div class="game-thumb-grid"></div>
+                    <div class="game-thumb-glow" style="background: #fb923c;"></div>
+                    <span class="game-thumb-tag" style="color: #fb923c; border-color: #fb923c44;">CUSTOM WEBGPU</span>
+                    <div class="game-thumb-inner">
+                        <div class="game-thumb-emoji">🏁</div>
+                        <div class="game-thumb-title">RALLYBENCH</div>
+                        <div class="game-thumb-sub">TROLLVEI 84 • FOREST STAGE</div>
+                    </div>
+                </div>
+                <div class="game-card-body">
                 <div>
                     <div class="game-card-top">
                         <div>
@@ -965,6 +1364,8 @@
                 <div class="card-footer">
                     <span>WebGPU Racing</span>
                     <span class="card-play-btn">Race Now ↗</span>
+                </div>
+            
                 </div>
             </a>
 
