@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="lORx1_5INaOkYprqHs1zZeleoQ080VWsUrxp-5coH4A" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../../blog/style.css">
+    <link rel="icon" href="../../resources/sparkle.png" sizes="192x192" />
+    <title>Browser Games Directory | Narikodan Hridul</title>
+
+    <style>
+        :root {
+            --accent-green: #90b781;
+            --accent-green-bright: #a6df90;
+            --accent-cyan: #38bdf8;
+            --accent-gold: #f59e0b;
+            --accent-red: #f87171;
+            --card-bg: #141714;
+            --card-border: #243322;
+            --text-muted: #9ca3af;
+        }
+
+        body {
+            background-color: #0b0e0c;
+            color: #e5e7eb;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .hub-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 40px 24px 80px 24px;
+            box-sizing: border-box;
+        }
+
+        .hub-nav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-green-bright);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(166, 223, 144, 0.08);
+            border: 1px solid rgba(166, 223, 144, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .home-link:hover {
+            background: rgba(166, 223, 144, 0.18);
+            transform: translateX(-3px);
+            text-decoration: none;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            background: rgba(166, 223, 144, 0.12);
+            color: var(--accent-green-bright);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border: 1px solid rgba(166, 223, 144, 0.25);
+            margin-bottom: 12px;
+        }
+
+        .hub-title {
+            font-family: 'Staatliches', cursive;
+            font-size: clamp(2.5rem, 7vw, 64px);
+            line-height: 1.05;
+            color: #fff;
+            margin: 0 0 12px 0;
+            letter-spacing: 1.5px;
+        }
+
+        .hub-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 840px;
+            margin: 0 0 20px 0;
+        }
+
+        .pro-tip-banner {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            font-size: 0.88rem;
+            color: #fde68a;
+            line-height: 1.5;
+        }
+
+        /* Search & Filter Header */
+        .hub-search-box {
+            background: #111511;
+            border: 1px solid #283726;
+            border-radius: 14px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            transition: border-color 0.2s;
+        }
+
+        .hub-search-box:focus-within {
+            border-color: var(--accent-green-bright);
+        }
+
+        .hub-search-box input {
+            flex: 1 1 0%;
+            min-width: 0;
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            text-overflow: ellipsis;
+        }
+
+        .hub-search-box input::placeholder {
+            color: #6b7280;
+        }
+
+        .clear-search-btn {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            display: none;
+            line-height: 1;
+        }
+
+        .clear-search-btn:hover {
+            color: #fff;
+            background: #222d21;
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .hub-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .hub-tag {
+            background: #151b14;
+            border: 1px solid #2a3a28;
+            color: #a6df90;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .hub-tag:hover,
+        .hub-tag.active {
+            background: var(--accent-green-bright);
+            color: #0b0e0c;
+            font-weight: 700;
+            border-color: var(--accent-green-bright);
+        }
+
+        .results-counter {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+            gap: 22px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 22px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+            box-shadow: 0 12px 30px rgba(144, 183, 129, 0.15);
+            text-decoration: none;
+        }
+
+        .game-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .game-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #1a2219;
+            border: 1px solid #2b3e29;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            flex-shrink: 0;
+        }
+
+        .card-category {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--accent-green-bright);
+            margin-bottom: 4px;
+        }
+
+        .card-title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #f3f4f6;
+            margin: 0;
+        }
+
+        .card-domain {
+            font-size: 0.75rem;
+            color: #6b7280;
+            font-family: 'Space Mono', monospace;
+            margin-top: 2px;
+            word-break: break-all;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .status-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-free {
+            background: rgba(166, 223, 144, 0.12);
+            color: #a6df90;
+            border: 1px solid rgba(166, 223, 144, 0.25);
+        }
+
+        .badge-warn {
+            background: rgba(245, 158, 11, 0.14);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .badge-auth {
+            background: rgba(56, 189, 248, 0.12);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .badge-featured {
+            background: rgba(192, 132, 252, 0.14);
+            color: #d8b4fe;
+            border: 1px solid rgba(192, 132, 252, 0.35);
+        }
+
+        .card-desc {
+            font-size: 0.89rem;
+            line-height: 1.55;
+            color: #9ca3af;
+            margin: 0 0 18px 0;
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 12px;
+            font-size: 0.78rem;
+            color: #6b7280;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .card-play-btn {
+            color: var(--accent-green-bright);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+            font-size: 1.05rem;
+            background: #111511;
+            border: 1px dashed #283726;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hub-container">
+        <!-- Top Nav -->
+        <div class="hub-nav-header">
+            <a href="../index.html" class="home-link">← Extras & Tools</a>
+            <a href="../../index.html" class="home-link">Portfolio Home →</a>
+        </div>
+
+        <div class="badge-pill">Curated Web & Cloud Arcade</div>
+        <h1 class="hub-title">BROWSER GAMES DIRECTORY</h1>
+        <p class="hub-subtitle">
+            A curated collection of games and gaming portals you can play right inside your web browser — spanning WebAssembly PC ports, cloud streaming platforms, retro console emulators, multiplayer .io arenas, and relaxing chill games.
+        </p>
+
+        <div class="pro-tip-banner">
+            <strong>🛡️ Browser Tip:</strong> Some third-party retro and emulator portals contain heavy pop-up ads. Using <strong>Brave Browser</strong> (built-in Shields) or uBlock Origin is strongly recommended for clean, uninterrupted gameplay.
+        </div>
+
+        <!-- Search Bar -->
+        <div class="hub-search-box">
+            <span style="font-size: 1.1rem; opacity: 0.8;">🔍</span>
+            <input type="text" id="gameSearch" placeholder="Search by game, genre, or note (e.g., 'Mafia', 'FIFA', 'RDR2', 'Brave', 'Cloud', 'FPS', 'Retro')..." autocomplete="off">
+            <button class="clear-search-btn" id="clearSearchBtn" title="Clear search">✕</button>
+        </div>
+
+        <!-- Filter Tags & Count -->
+        <div class="filter-row">
+            <div class="hub-tags">
+                <span class="hub-tag active" data-filter="all">All Games (20)</span>
+                <span class="hub-tag" data-filter="ports">🖥️ PC & Console Ports</span>
+                <span class="hub-tag" data-filter="cloud">☁️ Cloud Gaming</span>
+                <span class="hub-tag" data-filter="retro">🕹️ Retro & Emulators</span>
+                <span class="hub-tag" data-filter="multiplayer">🌐 Multiplayer & .IO</span>
+                <span class="hub-tag" data-filter="arcade">🏎️ Racing, Strategy & Chill</span>
+            </div>
+            <div class="results-counter" id="resultsCounter">Showing 20 of 20</div>
+        </div>
+
+        <!-- Games Grid -->
+        <div class="games-grid" id="gamesGrid">
+
+            <!-- 1. Mafia II Browser Port (User Finding) -->
+            <a href="https://mafia2.cc/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="mafia 2 mafia ii cc pc port webassembly webgpu 60fps action adventure story">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">PC Port • WebAssembly / WebGPU</div>
+                            <h2 class="card-title">Mafia II (Browser Port)</h2>
+                            <div class="card-domain">mafia2.cc</div>
+                        </div>
+                        <div class="game-icon-box">🎩</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-featured">★ Community Pick</span>
+                        <span class="status-badge badge-warn">📁 Supply Game Files</span>
+                    </div>
+                    <p class="card-desc">
+                        Unofficial static-recompilation browser port of the 2010 action-adventure classic <em>Mafia II</em>. Runs natively in modern desktop browsers using WebAssembly & WebGPU at up to 60 FPS without heavy local installation.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Desktop Browser</span>
+                    <span class="card-play-btn">Launch Site ↗</span>
+                </div>
+            </a>
+
+            <!-- 2. FIFA 19 GamingRetro (User Finding) -->
+            <a href="https://fifa19.gamingretro.online/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="retro" data-keywords="fifa 19 football soccer gamingretro online sports retro emulator ads brave browser">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Retro & Sports • Web Emulator</div>
+                            <h2 class="card-title">FIFA 19 Online (GamingRetro)</h2>
+                            <div class="card-domain">fifa19.gamingretro.online</div>
+                        </div>
+                        <div class="game-icon-box">⚽</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-warn">⚠️ Lots of Ads — Use Brave</span>
+                        <span class="status-badge badge-free">🎮 Free Play</span>
+                    </div>
+                    <p class="card-desc">
+                        Play FIFA 19 football directly in your browser without downloading gigabytes of files. <strong>Important:</strong> This site has heavy ad popups—best played using <strong>Brave Browser</strong> or an active ad-blocker.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Brave Recommended</span>
+                    <span class="card-play-btn">Launch Site ↗</span>
+                </div>
+            </a>
+
+            <!-- 3. JoyArk Cloud Gaming (User Finding) -->
+            <a href="http://joyark.com/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="cloud" data-keywords="joyark cloud gaming fifa 23 wwe rdr2 red dead redemption 2 gta v aaa signin login">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Cloud Gaming Portal</div>
+                            <h2 class="card-title">JoyArk (FIFA 23, WWE, RDR2 & More)</h2>
+                            <div class="card-domain">joyark.com</div>
+                        </div>
+                        <div class="game-icon-box">☁️</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-auth">🔐 Sign-In Required</span>
+                        <span class="status-badge badge-warn">💳 Free / Paid Unverified</span>
+                    </div>
+                    <p class="card-desc">
+                        Cloud streaming hub featuring heavy PC & console AAA hits like <em>FIFA 23, WWE, Red Dead Redemption 2 (RDR2)</em>, and <em>GTA V</em> directly in the browser. Requires account sign-in; free-tier vs. paid limits vary.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Cloud Streaming</span>
+                    <span class="card-play-btn">Launch Site ↗</span>
+                </div>
+            </a>
+
+            <!-- 4. GeForce NOW -->
+            <a href="https://play.geforcenow.com/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="cloud" data-keywords="nvidia geforce now cloud gaming free tier fortnite steam epic aaa browser">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Cloud Gaming • Official</div>
+                            <h2 class="card-title">NVIDIA GeForce NOW</h2>
+                            <div class="card-domain">play.geforcenow.com</div>
+                        </div>
+                        <div class="game-icon-box">🟢</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Official Free Tier</span>
+                        <span class="status-badge badge-auth">🔐 Sign-In + 1h Limit</span>
+                    </div>
+                    <p class="card-desc">
+                        Stream your owned Steam/Epic Games libraries or free-to-play titles like <em>Fortnite</em> and <em>Apex Legends</em> directly in Chrome or Edge. Free tier gives 1-hour sessions (rejoin queue anytime).
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Cloud Streaming</span>
+                    <span class="card-play-btn">Launch Site ↗</span>
+                </div>
+            </a>
+
+            <!-- 5. Xbox Cloud Gaming -->
+            <a href="https://www.xbox.com/play" target="_blank" rel="noopener noreferrer" class="game-card" data-category="cloud" data-keywords="xbox cloud gaming microsoft fortnite free to play no subscription browser">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Cloud Gaming • Official</div>
+                            <h2 class="card-title">Xbox Cloud Gaming (Fortnite Free)</h2>
+                            <div class="card-domain">xbox.com/play</div>
+                        </div>
+                        <div class="game-icon-box">🎮</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Fortnite Free</span>
+                        <span class="status-badge badge-auth">🔐 Microsoft Account</span>
+                    </div>
+                    <p class="card-desc">
+                        Microsoft's official cloud gaming portal. You can play <em>Fortnite</em> completely free in your browser with only a free Microsoft account (no Game Pass subscription needed for Fortnite).
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Cloud Streaming</span>
+                    <span class="card-play-btn">Launch Site ↗</span>
+                </div>
+            </a>
+
+            <!-- 6. Play-CS (Counter-Strike 1.6) -->
+            <a href="https://play-cs.com/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="counter strike 1.6 cs 1.6 half life fps multiplayer shooter browser port">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">PC Port • Multiplayer FPS</div>
+                            <h2 class="card-title">Counter-Strike 1.6 (Play-CS)</h2>
+                            <div class="card-domain">play-cs.com</div>
+                        </div>
+                        <div class="game-icon-box">🔫</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">⚡ Instant Play</span>
+                        <span class="status-badge badge-featured">🔥 Active Servers</span>
+                    </div>
+                    <p class="card-desc">
+                        Jump straight into classic <em>Counter-Strike 1.6</em> lobbies (de_dust2, Deathmatch, Surf, GunGame) right inside a browser tab with mouse & keyboard support and global community servers.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>No Download</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 7. DOS.Zone -->
+            <a href="https://dos.zone/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="dos zone doom quake duke nukem prince of persia classic pc games emulator">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">PC Classics • js-dos</div>
+                            <h2 class="card-title">DOS.Zone (Doom, Quake & Classics)</h2>
+                            <div class="card-domain">dos.zone</div>
+                        </div>
+                        <div class="game-icon-box">💾</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Free • No Sign-In</span>
+                    </div>
+                    <p class="card-desc">
+                        Play legendary 90s PC & MS-DOS classics including <em>Doom, Quake, Duke Nukem 3D, Need for Speed</em>, and <em>Prince of Persia</em> powered by WebAssembly js-dos virtualization.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Instant Emulation</span>
+                    <span class="card-play-btn">Launch Site ↗</span>
+                </div>
+            </a>
+
+            <!-- 8. Ported2Browser -->
+            <a href="https://ported2browser.org/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="ported2browser catalog pc console ports webassembly webgpu open source">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Discovery Hub • Web Ports</div>
+                            <h2 class="card-title">Ported2Browser Directory</h2>
+                            <div class="card-domain">ported2browser.org</div>
+                        </div>
+                        <div class="game-icon-box">🧭</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Free Catalog</span>
+                    </div>
+                    <p class="card-desc">
+                        A curated index tracking full desktop & console games that have been reverse-engineered or recompiled to run natively in web browsers via WebAssembly and WebGL/WebGPU.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Port Archive</span>
+                    <span class="card-play-btn">Explore ↗</span>
+                </div>
+            </a>
+
+            <!-- 9. Classic Minecraft -->
+            <a href="https://classic.minecraft.net/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="ports" data-keywords="minecraft classic mojang sandbox blocks multiplayer browser">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Official Port • Sandbox</div>
+                            <h2 class="card-title">Minecraft Classic (2009 Edition)</h2>
+                            <div class="card-domain">classic.minecraft.net</div>
+                        </div>
+                        <div class="game-icon-box">⛏️</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Official & Free</span>
+                        <span class="status-badge badge-featured">👥 Invite Link Co-op</span>
+                    </div>
+                    <p class="card-desc">
+                        Mojang's official browser-playable version of 2009 <em>Minecraft Classic</em> (0.0.23a_01) with 32 original blocks and instant share-link multiplayer with up to 9 friends.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>No Account Needed</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 10. RetroGames.cc -->
+            <a href="https://www.retrogames.cc/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="retro" data-keywords="retrogames cc nes snes gba sega ps1 arcade emulator mario contra tekken brave">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Retro Consoles • Emulator</div>
+                            <h2 class="card-title">RetroGames.cc (NES, GBA, PS1)</h2>
+                            <div class="card-domain">retrogames.cc</div>
+                        </div>
+                        <div class="game-icon-box">🕹️</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">🎮 Huge Library</span>
+                        <span class="status-badge badge-warn">🛡️ Ad-Blocker Recommended</span>
+                    </div>
+                    <p class="card-desc">
+                        Massive browser arcade covering NES, SNES, Game Boy Advance, Sega Genesis, N64, and PS1 classics like <em>Tekken 3, Super Mario, Pokémon</em>, and <em>Metal Slug</em> with save states.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Console Archive</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 11. Rebit.cc -->
+            <a href="https://rebit.cc/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="retro" data-keywords="rebit cc retro emulator gba nds ps1 n64 snes cloud saves multiplayer">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Modern Retro Emulator</div>
+                            <h2 class="card-title">Rebit.cc (Cloud Save Retro)</h2>
+                            <div class="card-domain">rebit.cc</div>
+                        </div>
+                        <div class="game-icon-box">👾</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✨ Clean Modern UI</span>
+                    </div>
+                    <p class="card-desc">
+                        Slick modern browser emulator for GBA, Nintendo DS, SNES, N64, and PS1 titles featuring controller support, optional cloud saves, and online netplay multiplayer.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Browser Emulator</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 12. PlayClassic.games -->
+            <a href="https://playclassic.games/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="retro" data-keywords="playclassic games retro dos arcade snes sega classic browser">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Retro Arcade & DOS</div>
+                            <h2 class="card-title">PlayClassic.games</h2>
+                            <div class="card-domain">playclassic.games</div>
+                        </div>
+                        <div class="game-icon-box">📼</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Instant Play</span>
+                    </div>
+                    <p class="card-desc">
+                        Cleanly organized archive of vintage DOS, arcade, and 16-bit console games playable directly in the browser with keyboard and gamepad mapping.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Zero Setup</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 13. Krunker.io -->
+            <a href="https://krunker.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="krunker io fps shooter multiplayer parkour competitive browser">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Multiplayer .IO • 3D FPS</div>
+                            <h2 class="card-title">Krunker.io</h2>
+                            <div class="card-domain">krunker.io</div>
+                        </div>
+                        <div class="game-icon-box">🎯</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">⚡ Ultra-Fast Load</span>
+                        <span class="status-badge badge-featured">🔥 High FPS</span>
+                    </div>
+                    <p class="card-desc">
+                        Fast-paced, pixelated 3D multiplayer first-person shooter with slide-hopping movement, custom maps, multiple weapon classes, and instant matchmaking without any account.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>No Sign-In Needed</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 14. Smash Karts -->
+            <a href="https://smashkarts.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="smash karts io kart racing battle arena multiplayer 3d">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Multiplayer .IO • Kart Battle</div>
+                            <h2 class="card-title">Smash Karts</h2>
+                            <div class="card-domain">smashkarts.io</div>
+                        </div>
+                        <div class="game-icon-box">🏎️</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Free • Instant Play</span>
+                    </div>
+                    <p class="card-desc">
+                        Chaotic 3D multiplayer kart battle arena (inspired by Mario Kart Battle Mode). Pick up rockets, mines, and machine guns to blast opponents in 3-minute rounds.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Browser 3D</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 15. Shell Shockers -->
+            <a href="https://shellshock.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="shell shockers shellshock io egg fps shooter multiplayer">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Multiplayer .IO • 3D FPS</div>
+                            <h2 class="card-title">Shell Shockers</h2>
+                            <div class="card-domain">shellshock.io</div>
+                        </div>
+                        <div class="game-icon-box">🥚</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Free • Private Lobbies</span>
+                    </div>
+                    <p class="card-desc">
+                        Quirky multiplayer 3D FPS where everyone plays as armed eggs battling across compact arenas in Free-for-All, Teams, and Capture the Spatula modes.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Instant Play</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 16. Skribbl.io -->
+            <a href="https://skribbl.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="skribbl io drawing guessing party friends multiplayer">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Party Game • Friends</div>
+                            <h2 class="card-title">Skribbl.io</h2>
+                            <div class="card-domain">skribbl.io</div>
+                        </div>
+                        <div class="game-icon-box">🎨</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Free • Party Rooms</span>
+                    </div>
+                    <p class="card-desc">
+                        Classic online Pictionary-style drawing and guessing game. Spin up a private room in 2 seconds and share the invite link with friends for hilarious rounds.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Best with Friends</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 17. Gartic Phone -->
+            <a href="https://garticphone.com/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="multiplayer" data-keywords="gartic phone telephone drawing party friends multiplayer">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Party Game • Friends</div>
+                            <h2 class="card-title">Gartic Phone</h2>
+                            <div class="card-domain">garticphone.com</div>
+                        </div>
+                        <div class="game-icon-box">📞</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Free • No Sign-In</span>
+                    </div>
+                    <p class="card-desc">
+                        The online Telephone + Drawing game! Players write weird prompts, draw each other's prompts, and guess the drawings in a chain reaction of comedic chaos.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>4–30 Players</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 18. Slow Roads -->
+            <a href="https://slowroads.io/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="arcade" data-keywords="slow roads io endless driving chill relaxing procedural car">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Chill • Procedural Driving</div>
+                            <h2 class="card-title">Slow Roads</h2>
+                            <div class="card-domain">slowroads.io</div>
+                        </div>
+                        <div class="game-icon-box">🛣️</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Ad-Free • Chill</span>
+                        <span class="status-badge badge-featured">✨ Scenic 3D</span>
+                    </div>
+                    <p class="card-desc">
+                        Zero stress, endless procedurally generated scenic driving in your browser. Customize weather, time of day, and vehicle physics for pure relaxation.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>No Ads / No Limits</span>
+                    <span class="card-play-btn">Drive Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 19. Townscaper -->
+            <a href="https://oskarstalberg.com/Townscaper/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="arcade" data-keywords="townscaper building chill city creative sandbox oskar stalberg">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Chill • City Builder</div>
+                            <h2 class="card-title">Townscaper (Web Edition)</h2>
+                            <div class="card-domain">oskarstalberg.com/Townscaper</div>
+                        </div>
+                        <div class="game-icon-box">🏘️</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ Free Web Demo</span>
+                    </div>
+                    <p class="card-desc">
+                        Relaxing, toy-like architectural builder where clicking on the ocean instantly generates charming winding streets, arches, bridges, and cozy coastal towns.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Creative Sandbox</span>
+                    <span class="card-play-btn">Build Now ↗</span>
+                </div>
+            </a>
+
+            <!-- 20. Lichess -->
+            <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer" class="game-card" data-category="arcade" data-keywords="lichess chess strategy board game open source free no ads">
+                <div>
+                    <div class="game-card-top">
+                        <div>
+                            <div class="card-category">Strategy • Open Source</div>
+                            <h2 class="card-title">Lichess (Free Open-Source Chess)</h2>
+                            <div class="card-domain">lichess.org</div>
+                        </div>
+                        <div class="game-icon-box">♟️</div>
+                    </div>
+                    <div class="badge-row">
+                        <span class="status-badge badge-free">✅ 100% Free & Ad-Free</span>
+                    </div>
+                    <p class="card-desc">
+                        The gold standard for online chess: zero ads, unlimited Stockfish analysis, daily puzzles, and instant matchmaking even without creating an account.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span>Open Source</span>
+                    <span class="card-play-btn">Play Now ↗</span>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="no-results" id="noResults">
+            No matching browser games found. Try searching for "Mafia", "FIFA", "Brave", "Cloud", "Retro", or "FPS".
+        </div>
+
+        <div class="end" style="margin-top: 60px;">
+            --- End of Browser Games Directory ---
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('gameSearch');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const tags = document.querySelectorAll('.hub-tag');
+            const cards = document.querySelectorAll('.game-card');
+            const noResults = document.getElementById('noResults');
+            const resultsCounter = document.getElementById('resultsCounter');
+
+            let currentCategory = 'all';
+
+            function filterGames() {
+                const query = searchInput.value.toLowerCase().trim();
+                clearBtn.style.display = query.length > 0 ? 'inline-block' : 'none';
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    const text = (card.innerText + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+
+                    const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                    const matchesQuery = (!query || text.includes(query));
+
+                    if (matchesCategory && matchesQuery) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                resultsCounter.textContent = `Showing ${visibleCount} of ${cards.length}`;
+                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            searchInput.addEventListener('input', filterGames);
+
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                filterGames();
+                searchInput.focus();
+            });
+
+            tags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    tags.forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    currentCategory = tag.getAttribute('data-filter');
+                    filterGames();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
